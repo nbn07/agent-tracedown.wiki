@@ -1,31 +1,52 @@
-[Welcome to the agent-tracedown wiki!](https://nbn07.github.io/agent-tracedown/)
-<h1 id="tracedown" style="box-sizing: inherit; color: rgba(0, 0, 0, 0.54); font-size: 2em; line-height: 1.3; margin: 0px 0px 1.25em; font-weight: 300; letter-spacing: -0.01em; font-family: Roboto, -apple-system, &quot;system-ui&quot;, Helvetica, Arial, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Tracedown<a class="headerlink" href="https://nbn07.github.io/agent-tracedown/#tracedown" title="Permanent link" style="box-sizing: inherit; -webkit-tap-highlight-color: transparent; color: rgba(0, 0, 0, 0.32); text-decoration: none; word-break: break-word; transition: color 0.25s, opacity 125ms; display: inline-block; opacity: 0; margin-left: 0.5rem;">¶</a></h1><p style="box-sizing: inherit; color: rgba(0, 0, 0, 0.87); font-family: Roboto, -apple-system, &quot;system-ui&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><strong style="box-sizing: inherit;">Find the step that caused your AI agent's failure.</strong></p><p style="box-sizing: inherit; color: rgba(0, 0, 0, 0.87); font-family: Roboto, -apple-system, &quot;system-ui&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Your tracing tool shows what your agent did. Tracedown tells you which step broke it, shows the evidence, and replays the run with your fix. It is open source (Apache-2.0, every feature free) and works on top of the traces you already have.</p><p style="box-sizing: inherit; color: rgba(0, 0, 0, 0.87); font-family: Roboto, -apple-system, &quot;system-ui&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><img alt="A support agent promises a $120 refund; the right answer is $80. Tracedown traces the claim to an outdated refund policy at step 2 and replays the run with the current one." src="https://nbn07.github.io/agent-tracedown/demo.gif" style="box-sizing: inherit; border-style: none; height: auto; max-width: 100%;"></p><p style="box-sizing: inherit; color: rgba(0, 0, 0, 0.87); font-family: Roboto, -apple-system, &quot;system-ui&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><strong style="box-sizing: inherit;"><a href="https://tracedown-demo.onrender.com/runs/" style="box-sizing: inherit; -webkit-tap-highlight-color: transparent; color: rgb(255, 110, 66); text-decoration: none; word-break: break-word; transition: color 125ms;">Try the live demo</a></strong>: the eight demo failures, read-only, nothing to install. The free host sleeps when idle, so the first visit can take a minute.</p><h2 id="start-here" style="box-sizing: inherit; font-weight: 300; letter-spacing: -0.01em; font-size: 1.5625em; line-height: 1.4; margin: 1.6em 0px 0.64em; color: rgba(0, 0, 0, 0.87); font-family: Roboto, -apple-system, &quot;system-ui&quot;, Helvetica, Arial, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">Start here<a class="headerlink" href="https://nbn07.github.io/agent-tracedown/#start-here" title="Permanent link" style="box-sizing: inherit; -webkit-tap-highlight-color: transparent; color: rgba(0, 0, 0, 0.32); text-decoration: none; word-break: break-word; transition: color 0.25s, opacity 125ms; display: inline-block; opacity: 0; margin-left: 0.5rem;">¶</a></h2><div class="md-typeset__scrollwrap" style="box-sizing: inherit; margin: 1em -0.8rem; overflow-x: auto; touch-action: auto; color: rgba(0, 0, 0, 0.87); font-family: Roboto, -apple-system, &quot;system-ui&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><div class="md-typeset__table" style="box-sizing: inherit; display: inline-block; margin-bottom: 0.5em; padding: 0px 0.8rem;">
-  |  
--- | --
-Quick start | One command: the server, the web app and eight demo failures
-Diagnose runs you already have | Paste a trace, or import from Langfuse or OpenTelemetry
-How Tracedown decides | The method, the evidence behind each verdict, and where it goes wrong
-Integrations | One line for LangGraph, CrewAI, OpenAI Agents, the Vercel AI SDK and nine more
-Benchmarks | Accuracy on public benchmarks, losses included
+# Tracedown wiki
 
-</div></div><h2 id="what-you-get-for-a-failed-run" style="box-sizing: inherit; font-weight: 300; letter-spacing: -0.01em; font-size: 1.5625em; line-height: 1.4; margin: 1.6em 0px 0.64em; color: rgba(0, 0, 0, 0.87); font-family: Roboto, -apple-system, &quot;system-ui&quot;, Helvetica, Arial, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">What you get for a failed run<a class="headerlink" href="https://nbn07.github.io/agent-tracedown/#what-you-get-for-a-failed-run" title="Permanent link" style="box-sizing: inherit; -webkit-tap-highlight-color: transparent; color: rgba(0, 0, 0, 0.32); text-decoration: none; word-break: break-word; transition: color 0.25s, opacity 125ms; display: inline-block; opacity: 0; margin-left: 0.5rem;">¶</a></h2><ul style="box-sizing: inherit; margin-bottom: 1em; margin-top: 1em; list-style-type: disc; padding: 0px; margin-left: 0.625em; display: flow-root; color: rgba(0, 0, 0, 0.87); font-family: Roboto, -apple-system, &quot;system-ui&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><li style="box-sizing: inherit; margin-bottom: 0.5em; margin-left: 1.25em;"><strong style="box-sizing: inherit;">The root cause:</strong> the step where things went wrong, not just where they crashed.</li><li style="box-sizing: inherit; margin-bottom: 0.5em; margin-left: 1.25em;"><strong style="box-sizing: inherit;">The evidence:</strong> what Tracedown saw, in words you can check.</li><li style="box-sizing: inherit; margin-bottom: 0.5em; margin-left: 1.25em;"><strong style="box-sizing: inherit;">Who was at fault:</strong> the agent, the user, or nobody yet.</li><li style="box-sizing: inherit; margin-bottom: 0.5em; margin-left: 1.25em;"><strong style="box-sizing: inherit;">Each claim checked:</strong> every sentence of the answer, with the source it came from, or none.</li><li style="box-sizing: inherit; margin-bottom: 0px; margin-left: 1.25em;"><strong style="box-sizing: inherit;">Replay with your fix:</strong> re-run from the broken step; earlier steps come from the recording.</li></ul>Tracedown[¶](https://nbn07.github.io/agent-tracedown/#tracedown)
-Find the step that caused your AI agent's failure.
+**Tracedown finds the step that caused your AI agent's failure.** Your tracing tool shows what the agent did. Tracedown tells you which step broke it, shows the evidence, and replays the run with your fix. It is open source (Apache-2.0), and every feature is free.
 
-Your tracing tool shows what your agent did. Tracedown tells you which step broke it, shows the evidence, and replays the run with your fix. It is open source (Apache-2.0, every feature free) and works on top of the traces you already have.
+Think of a car mechanic. The warning light on the dashboard is the *symptom*. A good mechanic doesn't replace the light; they follow the wires back to the part that failed. Tracedown does the same with an agent run: it starts where the failure showed up and follows the data back to the step that caused it.
 
-A support agent promises a $120 refund; the right answer is $80. Tracedown traces the claim to an outdated refund policy at step 2 and replays the run with the current one.
+![Tracedown traces a wrong refund amount back to an outdated policy document](https://nbn07.github.io/agent-tracedown/demo.gif)
 
-[Try the live demo](https://tracedown-demo.onrender.com/runs/): the eight demo failures, read-only, nothing to install. The free host sleeps when idle, so the first visit can take a minute.
+**[Try the live demo](https://tracedown-demo.onrender.com/runs/)**: eight demo failures, read-only, nothing to install. The free host sleeps when idle, so the first visit can take a minute.
 
-Start here[¶](https://nbn07.github.io/agent-tracedown/#start-here)
-[Quick start](https://nbn07.github.io/agent-tracedown/quickstart/)	One command: the server, the web app and eight demo failures
-[Diagnose runs you already have](https://nbn07.github.io/agent-tracedown/importing/)	Paste a trace, or import from Langfuse or OpenTelemetry
-[How Tracedown decides](https://nbn07.github.io/agent-tracedown/HOW-IT-DECIDES/)	The method, the evidence behind each verdict, and where it goes wrong
-[Integrations](https://nbn07.github.io/agent-tracedown/integrations/)	One line for LangGraph, CrewAI, OpenAI Agents, the Vercel AI SDK and nine more
-[Benchmarks](https://nbn07.github.io/agent-tracedown/benchmarks/)	Accuracy on public benchmarks, losses included
-What you get for a failed run[¶](https://nbn07.github.io/agent-tracedown/#what-you-get-for-a-failed-run)
-The root cause: the step where things went wrong, not just where they crashed.
-The evidence: what Tracedown saw, in words you can check.
-Who was at fault: the agent, the user, or nobody yet.
-Each claim checked: every sentence of the answer, with the source it came from, or none.
-Replay with your fix: re-run from the broken step; earlier steps come from the recording.
+## Two doors
+
+| I want to… | Go to |
+|---|---|
+| **Use Tracedown** on my agents | The [documentation site](https://nbn07.github.io/agent-tracedown/): quick start, importing traces, integrations, configuration |
+| **Understand it** in plain words | [How Tracedown Works](How-Tracedown-Works) and the [Glossary](Glossary) |
+| **Help build it** | [Your First Contribution](Your-First-Contribution), then the [Architecture Tour](Architecture-Tour) |
+
+The documentation site is the user manual. This wiki is for understanding the project and working on it: how the code fits together, how to add to it, why it was built this way, and what comes next.
+
+## Pages
+
+**Understand**
+- [How Tracedown Works](How-Tracedown-Works): the method, in pictures
+- [Glossary](Glossary): run, span, step, symptom, root cause, replay…
+- [Accuracy and Benchmarks](Accuracy-and-Benchmarks): how often it is right, and how we measure it
+- [Design Decisions](Design-Decisions): why rules first, why no percentages, why a stdlib-only SDK
+
+**Contribute**
+- [Your First Contribution](Your-First-Contribution): from picking an issue to a merged pull request
+- [Development Setup](Development-Setup): Codespaces or your own machine
+- [Architecture Tour](Architecture-Tour): where everything lives in the code
+- [Writing a Detector](Writing-a-Detector): teach Tracedown a new kind of failure
+- [Adding a Framework Integration](Adding-a-Framework-Integration): support a new agent framework
+- [Adding a Demo Story](Adding-a-Demo-Story): a small agent that fails in a realistic way
+- [Reporting a Wrong Diagnosis](Reporting-a-Wrong-Diagnosis): the most useful report you can send
+
+**Run and maintain**
+- [Troubleshooting](Troubleshooting): common errors and their fixes
+- [Release Process](Release-Process): how a version reaches PyPI and npm
+- [Roadmap](Roadmap): what is done, in progress and next
+- [Community and Support](Community-and-Support): where to ask, and how to say hello
+
+## At a glance
+
+| | |
+|---|---|
+| Install | `pip install agent-tracedown-server && tracedown up` |
+| Packages | [`agent-tracedown`](https://pypi.org/project/agent-tracedown/) (Python SDK), [`agent-tracedown-server`](https://pypi.org/project/agent-tracedown-server/), [`agent-tracedown` on npm](https://www.npmjs.com/package/agent-tracedown) |
+| Works with | LangGraph, CrewAI, OpenAI Agents, Claude Agent SDK, Google ADK, Pydantic AI, AutoGen, Semantic Kernel, LlamaIndex, MCP, Vercel AI SDK; imports from Langfuse and OpenTelemetry |
+| License | Apache-2.0, no paid edition |
+| Source | [https://github.com/nbn07/agent-tracedown](https://github.com/nbn07/agent-tracedown) |
